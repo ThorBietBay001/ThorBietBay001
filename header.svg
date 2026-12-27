@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" role="img" aria-label="Hi, I'm Thuy Trang">
+  <style>
+    .fall { animation: fall 12s linear infinite; }
+    .far  { animation-duration: 20s; }
+    .spin { animation: spin 8s linear infinite; }
+    .rise { animation: rise 1.2s ease-out both; }
+    @keyframes fall { to { transform: translateY(300px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eff6ff"/>
+      <stop offset="1" stop-color="#cfe3fb"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="1200" height="300" rx="18"/></clipPath>
+    <path id="arm" d="M0 0 V-20 M0 -9 L-5 -14 M0 -9 L5 -14 M0 -15 L-3.5 -18.5 M0 -15 L3.5 -18.5"/>
+    <g id="flake" fill="none" stroke-width="2" stroke-linecap="round">
+      <use xlink:href="#arm"/><use xlink:href="#arm" transform="rotate(60)"/><use xlink:href="#arm" transform="rotate(120)"/>
+      <use xlink:href="#arm" transform="rotate(180)"/><use xlink:href="#arm" transform="rotate(240)"/><use xlink:href="#arm" transform="rotate(300)"/>
+    </g>
+    <g id="near" stroke="#60a5fa">
+      <g transform="translate(70 40)"><use xlink:href="#flake" class="spin"/></g>
+      <g transform="translate(190 200) scale(.7)"><use xlink:href="#flake" class="spin"/></g>
+      <g transform="translate(310 90) scale(.55)"><use xlink:href="#flake" class="spin"/></g>
+      <g transform="translate(900 60) scale(.6)"><use xlink:href="#flake" class="spin"/></g>
+      <g transform="translate(1010 230)"><use xlink:href="#flake" class="spin"/></g>
+      <g transform="translate(1125 120) scale(.75)"><use xlink:href="#flake" class="spin"/></g>
+    </g>
+    <g id="small" stroke="#93c5fd">
+      <g transform="translate(130 130) scale(.4)"><use xlink:href="#flake"/></g>
+      <g transform="translate(260 260) scale(.35)"><use xlink:href="#flake"/></g>
+      <g transform="translate(410 30) scale(.45)"><use xlink:href="#flake"/></g>
+      <g transform="translate(520 250) scale(.3)"><use xlink:href="#flake"/></g>
+      <g transform="translate(680 45) scale(.35)"><use xlink:href="#flake"/></g>
+      <g transform="translate(790 220) scale(.45)"><use xlink:href="#flake"/></g>
+      <g transform="translate(960 150) scale(.3)"><use xlink:href="#flake"/></g>
+      <g transform="translate(1160 280) scale(.4)"><use xlink:href="#flake"/></g>
+    </g>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+
+    <!-- each layer is drawn twice, one card-height apart, so the fall loops without a jump -->
+    <use xlink:href="#small" class="fall far"/>
+    <use xlink:href="#small" y="-300" class="fall far"/>
+    <use xlink:href="#near" class="fall"/>
+    <use xlink:href="#near" y="-300" class="fall"/>
+
+    <g class="rise">
+      <text x="600" y="173" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#1e3a5f">Hi, I'm Thuy Trang</text>
+    </g>
+  </g>
+</svg>
